@@ -238,7 +238,7 @@ If you use this code, please cite the thesis (see [`CITATION.cff`](CITATION.cff)
 
 ## Licence
 
-**GPL-3.0-or-later.** EVo and dmodelspy are distributed under GPL-3.0; licensing this repository under the same terms keeps the combined work compatible. The La Fossa thesis notebook clones EVo from its own repository at run time and installs `dmodelspy` from PyPI. The any-volcano notebook and the Windows app contain the complete, unmodified source code of EVo 1.1.0 (P. Liggins, O. Shorttle, P. B. Rimmer) and dmodelspy 0.2 (W. Crawford, Python port of dMODELS), with their credits and the adaptations listed in the notebook.
+**GPL-3.0-or-later.** EVo and dmodelspy are distributed under GPL-3.0; licensing this repository under the same terms keeps the combined work compatible. The La Fossa thesis notebook clones EVo from its own repository at run time and installs `dmodelspy` from PyPI. The any-volcano notebook and the Windows app contain the complete source code of EVo 1.1.0 (P. Liggins, O. Shorttle, P. B. Rimmer) and dmodelspy 0.2 (W. Crawford, Python port of dMODELS), with their credits. EVo is embedded with renamed imports, two changes that return its results instead of writing files and one corrected warning message; dmodelspy is embedded verbatim, and two numpy-2 compatibility fixes and a finer quadrature of the crack displacement are applied in the calculation engine. The notebook lists all of them.
 
 ## References
 

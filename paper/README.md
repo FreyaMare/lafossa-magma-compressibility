@@ -13,6 +13,7 @@ Windows app (`windows_app/magma_uplift/runner.py`), so the results are those of 
 |---|---|
 | `scripts/fivevolc.py` | Helpers: run a ready-made volcano, extract EVo closed-system degassing paths, r_V against depth, the Monte Carlo sampler and partial rank correlations, and the numerical checks (crack quadrature, point-source limits, EVo step size). |
 | `scripts/run_mc.py` | Monte Carlo propagation of input uncertainty to r_V (Latin hypercube, 500 samples, nine reservoirs). |
+| `scripts/msh_test.py` | Mount St. Helens test (Section 5.3, Table 7, Figure 7): observed erupted/geodetic ratios, predicted r_V with 0, 30 and 45 % crystals, and the shear modulus that reproduces the observations (closed form). |
 | `results/base_results_all_reservoirs.csv` | The chain for all 30 reservoirs of the five volcanoes (P, φ, β_m, β_c, r_V, ΔV_c, uplift). |
 | `results/degassing_paths_thinned.csv` | EVo paths of the 15 magmas from saturation to 5 MPa (every path thinned to at most 400 rows). |
 | `results/degassing_paths_summary.csv` | Saturation pressure, steps, run time and H, C, S mass-balance closure of every path. |
@@ -31,6 +32,7 @@ Windows app (`windows_app/magma_uplift/runner.py`), so the results are those of 
 ```bash
 pip install numpy scipy pandas matplotlib pydantic pyyaml
 python paper/scripts/run_mc.py 500 paper_results          # Monte Carlo (about 25 min on two cores)
+python paper/scripts/msh_test.py paper_results            # Mount St. Helens test (a few seconds)
 ```
 
 ```python
