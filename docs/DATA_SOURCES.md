@@ -99,10 +99,11 @@ density 2200 kg m⁻³: Mastin et al. (2008). The S contents are assumptions wit
 |---|---|---|---|---|---|---|
 | Deflation source (three magmas) | prolate spheroid | 7.14 | 1.7 × 10¹⁰ | b/a = 0.676, axis vertical (published plunge 82°) | 30 GPa, 0.25 | Lisowski et al. (2008), Table 10; V₀ = best-fit reservoir volume of Mastin et al. (2008) |
 | Onset source (JRO1) | Mogi | 8 | 1.7 × 10¹⁰ | point | 30 GPa, 0.25 | Dzurisin et al. (2008) |
-| Deep chamber | McTigue sphere | 14.5 | 4 × 10¹⁰ | radius 2.12 km from V₀ | 30 GPa, 0.25 | Anderson & Segall (2013): > 40 km³, centroid 11–18 km; spherical shape assumed |
+| Deep chamber | McTigue sphere | 14.5 | 4 × 10¹⁰ | radius 2.12 km from V₀ | 30 GPa, 0.25 | Anderson & Segall (2013): > 40 km³, centroid 11–18 km (their spheroid has aspect ratio ≥ 2 in a 20 GPa half-space); spherical shape assumed |
 
 V_e: 2.7 × 10⁷ m³ (4 Nov 2004 – 5 Feb 2005), 7.3 × 10⁷ m³ (to mid-December 2005) and 9.3 × 10⁷ m³ (final dome,
-Mastin et al. 2009). Geodetic volume losses for comparison: 2.1–3.5 × 10⁶ m³ and 1.6–2.7 × 10⁷ m³ for the first two
+Mastin et al. 2009; the U.S. Geological Survey gives 93 million m³ for July 2007 and about 92 million m³ erupted from
+October 2004 to late January 2008). Geodetic volume losses for comparison: 2.1–3.5 × 10⁶ m³ and 1.6–2.7 × 10⁷ m³ for the first two
 windows (Mastin et al. 2008); 16–24 × 10⁶ m³ from September 2004 to October 2006 (Lisowski et al. 2008).
 
 ## References
