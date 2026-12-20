@@ -74,7 +74,7 @@ def _write(text, out_path, default_name):
 
 
 def check_all(out_path=None):
-    """Runs the four ready-made volcanoes and a test volcano that uses every EVo mode, the EVo calculator and
+    """Runs the five ready-made volcanoes and a test volcano that uses every EVo mode, the EVo calculator and
     the map, and compares r_V and the uplift with the verified notebook (about two minutes)."""
     import numpy as np
     from .runner import Notebook, CellError

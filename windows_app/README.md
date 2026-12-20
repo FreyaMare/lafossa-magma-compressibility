@@ -26,7 +26,7 @@ Requirements: Windows 10 or 11, 64-bit, about 300 MB of disk space. Python is **
 
 ## Using the program
 
-Click **Examples ▾** (La Fossa, Etna, Campi Flegrei, Kīlauea), look at the tables, press **▶ Run** (F5) and read
+Click **Examples ▾** (La Fossa, Etna, Campi Flegrei, Kīlauea, Mount St. Helens), look at the tables, press **▶ Run** (F5) and read
 the **Results** and **Report** tabs. The **User guide** tab inside the program explains everything step by step.
 
 | Tab | Contents |

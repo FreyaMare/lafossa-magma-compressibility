@@ -77,6 +77,23 @@
 3.3937739961324818
 ]
 },
+"Mount St. Helens (USA)": {
+"example": "Mount St. Helens (USA)",
+"rV": [
+15.509722899690342,
+14.845935430789757,
+8.625399698034178,
+12.828664350800976,
+9.0
+],
+"uz": [
+5.276288448063297,
+5.512200436934384,
+9.487533868946358,
+7.850796830540798,
+3.4174257434061452
+]
+},
 "Test volcano (all EVo modes)": {
 "MAGMAS": "property      | THOLEIITE  | THOL_ATOMIC | THOL_GAS  | THOL_IRON  | THOL_ABS   | DACITE_LIKE\nevo_class     | basalt     | basalt      | basalt    | basalt     | basalt     | rhyolite\nT_C           | 1150       | 1150        | 1150      | 1150       | 1150       | 900\nbeta_liquid   | 0.7e-10    | 0.7e-10     | 0.7e-10   | 0.7e-10    | 0.7e-10    | 1.3e-10\nrho_melt      | 2650       | 2650        | 2650      | 2650       | 2650       | 2350\nevo_mode      | saturation | atomic      | gas_at_P  | saturation | saturation | saturation\nH2O_wt        | 0.5        |             |           | 0.5        | 0.5        | 4.0\nCO2_wt        | 0.3        |             |           | 0.3        | 0.3        |\nS_wt          | 0.12       |             |           | 0.12       | 0.12       |\natomic_H_ppm  |            | 560         |           |            |            |\natomic_C_ppm  |            | 820         |           |            |            |\natomic_S_ppm  |            | 1200        |           |            |            |\ngas_wt        |            |             | 1.0       |            |            |\nfO2_buffer    | NNO        | NNO         | FMQ       | iron       | absolute   | FMQ\nfO2_value     | 0          | 0           | 0.5       |            | 1e-8       | 1.5\nfH2O_bar      |            |             | 150       |            |            |\nfCO2_bar      |            |             | 250       |            |            |\nSIO2          | 50.5       | 50.5        | 50.5      | 50.5       | 50.5       | 68.0\nTIO2          | 2.5        | 2.5         | 2.5       | 2.5        | 2.5        | 0.5\nAL2O3         | 13.5       | 13.5        | 13.5      | 13.5       | 13.5       | 15.5\nFEO           | 11.0       | 11.0        | 11.0      | 9.8        | 11.0       | 3.5\nFE2O3         |            |             |           | 1.3        |            |\nMNO           | 0.17       | 0.17        | 0.17      | 0.17       | 0.17       | 0.08\nMGO           | 7.5        | 7.5         | 7.5       | 7.5        | 7.5        | 1.2\nCAO           | 11.0       | 11.0        | 11.0      | 11.0       | 11.0       | 3.5\nNA2O          | 2.3        | 2.3         | 2.3       | 2.3        | 2.3        | 4.2\nK2O           | 0.45       | 0.45        | 0.45      | 0.45       | 0.45       | 2.6\nP2O5          | 0.25       | 0.25        | 0.25      | 0.25       | 0.25       | 0.15\nH2_MODEL      |            |             |           |            |            | burguisser2015",
 "RESERVOIRS": "name             | shape    | depth_km | V0_m3 | Ve_m3                | resident    | injected   | mu_GPa | nu   | radius_km | aspect | dip_deg | strike_deg | P_MPa | T_C  | beta_c\nSummit sphere    | sphere   | 1.5      | 1e9   | 1e6; 1e7             | THOLEIITE   | THOL_GAS   | 5      | 0.25 |           |        |         |            |       |      |\nSummit Mogi      | mogi     | 1.5      | 1e9   | 1e6; 1e7             | THOLEIITE   |            | 5      | 0.25 |           |        |         |            |       |      |\nRift dike-like   | spheroid | 3        | 2e8   | 5e5                  | THOL_ATOMIC | THOLEIITE  | 20     | 0.25 |           | 0.2    | 30      | 45         |       |      |\nDeep sill        | penny    | 8        | 3e9   | 1e6; 5e6; 1e7; 5e7   | THOL_IRON   | THOLEIITE  | 30     | 0.27 | 3         |        |         |            |       |      |\nAbs-fO2 sphere   | mogi     | 4        | 1e9   | 1e7                  | THOL_ABS    |            |        |      |           |        |         |            | 100   | 1180 |\nGas reservoir    | mogi     | 2        | 1e9   | 1e7                  | THOL_GAS    |            |        |      |           |        |         |            |       |      |\nFelsic cap       | sphere   | 3        | 5e9   | 1e7                  | DACITE_LIKE |            | 10     |      | 0.8       |        |         |            |       |      | 2e-10",

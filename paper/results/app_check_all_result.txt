@@ -1,0 +1,8 @@
+Full check: PASSED (62 s)
+ok     La Fossa, Vulcano (Italy) — thesis: 13 reservoirs, largest relative difference 0.0e+00, 4 s
+ok     Etna (Italy): 5 reservoirs, largest relative difference 0.0e+00, 2 s
+ok     Campi Flegrei (Italy): 3 reservoirs, largest relative difference 0.0e+00, 2 s
+ok     Kīlauea (Hawaiʻi): 4 reservoirs, largest relative difference 0.0e+00, 44 s
+ok     Mount St. Helens (USA): 5 reservoirs, largest relative difference 0.0e+00, 2 s
+ok     Test volcano (all EVo modes): 7 reservoirs, largest relative difference 0.0e+00, 6 s
+ok     EVo calculator and map: 2 figures

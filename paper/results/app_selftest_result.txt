@@ -1,0 +1,1 @@
+Self-test (thesis example, 13 reservoirs, 39 result columns): PASSED; largest relative difference 0.00e+00; 7.7 s

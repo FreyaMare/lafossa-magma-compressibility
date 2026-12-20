@@ -16,7 +16,7 @@ This code accompanies the MSc thesis *"From magma compressibility to surface def
 | | What it is | Start |
 |---|---|---|
 | **Windows desktop app** | The whole chain for **any volcano** in a Windows program: fill-in tables, ready-made volcanoes, results, report, maps, Excel export. No Python and no internet needed. | [**Download the installer**](https://github.com/FreyaMare/lafossa-magma-compressibility/releases/latest) |
-| **Any-volcano notebook** | The same calculation in Google Colab, with fill-in tables and ready-made inputs for La Fossa, Etna, Campi Flegrei and Kīlauea. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FreyaMare/lafossa-magma-compressibility/blob/main/notebooks/Magma_Compressibility_Uplift_AnyVolcano.ipynb) |
+| **Any-volcano notebook** | The same calculation in Google Colab, with fill-in tables and ready-made inputs for La Fossa, Etna, Campi Flegrei, Kīlauea and Mount St. Helens. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FreyaMare/lafossa-magma-compressibility/blob/main/notebooks/Magma_Compressibility_Uplift_AnyVolcano.ipynb) |
 | **La Fossa thesis notebook** | Reproduces the results of the thesis (Scenario A). | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FreyaMare/lafossa-magma-compressibility/blob/main/notebooks/LaFossa_Vulcano_uplift_EVo.ipynb) |
 
 The rest of this page describes the La Fossa thesis notebook; the Windows app and the any-volcano notebook are described in [their own sections](#windows-desktop-app).
@@ -64,7 +64,7 @@ gas fugacities. It is the desktop edition of the any-volcano notebook and gives 
 - **Install:** download `MagmaUplift_Setup_<version>.exe` from the [latest release](https://github.com/FreyaMare/lafossa-magma-compressibility/releases/latest) and run it (no
   administrator rights needed). Windows may warn that the installer is not code-signed: *More info ▸ Run anyway*.
   A portable zip is attached to the release as well.
-- **Use:** *Examples ▾* (La Fossa, Etna, Campi Flegrei, Kīlauea) → *▶ Run* → *Results* and *Report*. The *User guide*
+- **Use:** *Examples ▾* (La Fossa, Etna, Campi Flegrei, Kīlauea, Mount St. Helens) → *▶ Run* → *Results* and *Report*. The *User guide*
   tab inside the program explains every step; tables accept copy and paste from Excel; projects are saved as `.mcu`
   files; results can be exported to Excel and the report to HTML.
 - **Source, build and tests:** [`windows_app/`](windows_app/README.md). Every build is installed and tested on
@@ -80,8 +80,10 @@ Developed by Freya Mohammadian · [freya.mohammadian@gmail.com](mailto:freya.moh
 of EVo 1.1.0 and dmodelspy 0.2, so the whole chain runs inside Colab. Inputs are typed into
 fill-in tables (magmas, reservoirs, optional manual EVo values) and form fields; ready-made inputs for **Etna,
 Campi Flegrei and Kīlauea**, compiled from published petrology and geodesy, are documented value by value in
-[`docs/Input_data_Etna_CampiFlegrei_Kilauea.pdf`](docs/Input_data_Etna_CampiFlegrei_Kilauea.pdf). With the La Fossa
-example it reproduces the thesis results.
+[`docs/Input_data_Etna_CampiFlegrei_Kilauea.pdf`](docs/Input_data_Etna_CampiFlegrei_Kilauea.pdf), and those for
+**Mount St. Helens** (2004–2008 eruption) in [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md#7-mount-st-helens-preset).
+With the La Fossa example it reproduces the thesis results. The five-volcano comparison of the accompanying paper,
+with its analysis scripts, results and figures, is in [`paper/`](paper/).
 
 ## The seven-step chain
 

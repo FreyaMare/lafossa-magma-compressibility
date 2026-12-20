@@ -77,6 +77,34 @@ These budgets were trapped at shallow level after degassing, which is why the de
 
 None of these affects the conclusions of the source publication.
 
+## 7. Mount St. Helens preset
+
+Added in version 1.1.0 for the five-volcano comparison (`paper/`). Depths are below the mean elevation of the volcano
+and its GPS network (about 1.3 km a.s.l.); pressures use ρ = 2700 kg m⁻³.
+
+| Magma | Composition | T (°C) | H₂O (wt%) | CO₂ (wt%) | S (wt%) | fO₂ | Sources |
+|---|---|---|---|---|---|---|---|
+| MSH_EMISSIONS | 1980 melt inclusion MSH006 9A, anhydrous | 900 | 5.2 | 0.19 | 0.01 | NNO+1 | H₂O, CO₂ (melt-normalised, from the 2004–05 CO₂ emissions of Gerlach et al. 2008) and T: Mastin et al. (2008); fO₂: Pallister et al. (2008) |
+| MSH_1980MI | same | 870 | 5.92 | 0.04 | 0.01 | NNO+0.8 | Blundy et al. (2008), Table 2 and text (May 18, 1980 plinian inclusions; 400 ppm CO₂ in a 6.1 wt% H₂O inclusion) |
+| MSH_2004MI | 2004–06 inclusion SH304-4-2, anhydrous | 850 | 2.99 | 0.001 (assumed) | 0.005 | NNO+1 | Blundy et al. (2008), Table 2 (pH₂O 68.5 MPa); T and fO₂: Pallister et al. (2008) |
+
+Melt compositions (Blundy et al. 2008, Table 2, as printed, normalised to 100 % without H₂O, Cl, F and SO₂):
+MSH006 9A — SiO₂ 70.33, TiO₂ 0.35, Al₂O₃ 14.66, FeO 2.17, MnO 0.06 (not reported; value of SH304-4-2, because EVo
+needs MnO > 0), MgO 0.76, CaO 2.42, Na₂O 6.14, K₂O 2.29, P₂O₅ 0.81; SH304-4-2 — SiO₂ 80.50, TiO₂ 0.05, Al₂O₃ 10.74,
+FeO 0.76, MnO 0.06, MgO 0.07, CaO 0.16, Na₂O 4.87, K₂O 2.73, P₂O₅ 0.05. Melt compressibility 2.0 × 10⁻¹⁰ Pa⁻¹ and melt
+density 2200 kg m⁻³: Mastin et al. (2008). The S contents are assumptions within the inclusion range (1980–86 SO₂
+< 0.1 wt%, 2004–06 0.00–0.01 wt%).
+
+| Reservoir | Model | Depth (km) | V₀ (m³) | Geometry | μ, ν | Sources |
+|---|---|---|---|---|---|---|
+| Deflation source (three magmas) | prolate spheroid | 7.14 | 1.7 × 10¹⁰ | b/a = 0.676, axis vertical (published plunge 82°) | 30 GPa, 0.25 | Lisowski et al. (2008), Table 10; V₀ = best-fit reservoir volume of Mastin et al. (2008) |
+| Onset source (JRO1) | Mogi | 8 | 1.7 × 10¹⁰ | point | 30 GPa, 0.25 | Dzurisin et al. (2008) |
+| Deep chamber | McTigue sphere | 14.5 | 4 × 10¹⁰ | radius 2.12 km from V₀ | 30 GPa, 0.25 | Anderson & Segall (2013): > 40 km³, centroid 11–18 km; spherical shape assumed |
+
+V_e: 2.7 × 10⁷ m³ (4 Nov 2004 – 5 Feb 2005), 7.3 × 10⁷ m³ (to mid-December 2005) and 9.3 × 10⁷ m³ (final dome,
+Mastin et al. 2009). Geodetic volume losses for comparison: 2.1–3.5 × 10⁶ m³ and 1.6–2.7 × 10⁷ m³ for the first two
+windows (Mastin et al. 2008); 16–24 × 10⁶ m³ from September 2004 to October 2006 (Lisowski et al. 2008).
+
 ## References
 
-Clocchiatti et al. (1994) *Bull. Volcanol.* 56, 466–486 · Di Traglia et al. (2023) *GRL* 50, e2023GL104952 · Fusillo et al. (2015) *Bull. Volcanol.* 77, 76 · Gioncada et al. (1998) *Bull. Volcanol.* 60, 286–306 · Heap et al. (2020) *JVGR* 390, 106684 · Paonita et al. (2013) *GCA* 120, 158–178 · Peccerillo et al. (2006) *Geology* 34(1), 17–20 · Rivalta & Segall (2008) *GRL* 35, L04306 · Spera (2000) *Encyclopedia of Volcanoes*, 171–190 · Zanon et al. (2003) *J. Geophys. Res.* 108(B6), 2298.
+Clocchiatti et al. (1994) *Bull. Volcanol.* 56, 466–486 · Di Traglia et al. (2023) *GRL* 50, e2023GL104952 · Fusillo et al. (2015) *Bull. Volcanol.* 77, 76 · Gioncada et al. (1998) *Bull. Volcanol.* 60, 286–306 · Heap et al. (2020) *JVGR* 390, 106684 · Paonita et al. (2013) *GCA* 120, 158–178 · Peccerillo et al. (2006) *Geology* 34(1), 17–20 · Rivalta & Segall (2008) *GRL* 35, L04306 · Spera (2000) *Encyclopedia of Volcanoes*, 171–190 · Zanon et al. (2003) *J. Geophys. Res.* 108(B6), 2298. · Anderson & Segall (2013) *JGR Solid Earth* 118, 2017–2037 · Blundy, Cashman & Berlo (2008) *USGS Prof. Pap.* 1750, ch. 33 · Dzurisin et al. (2008) *USGS Prof. Pap.* 1750, ch. 14 · Gerlach, McGee & Doukas (2008) *USGS Prof. Pap.* 1750, ch. 26 · Lisowski et al. (2008) *USGS Prof. Pap.* 1750, ch. 15 · Mastin et al. (2008) *USGS Prof. Pap.* 1750, ch. 22 · Mastin et al. (2009) *GRL* 36, L20304 · Pallister et al. (2008) *USGS Prof. Pap.* 1750, ch. 30

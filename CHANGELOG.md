@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.0] — 2026-12-20
+### Added
+- Mount St. Helens (USA) as a fifth ready-made volcano of the any-volcano notebook and the Windows app: the stored
+  rhyolitic melt of the 2004–2008 dacite with three volatile budgets (2004–05 gas emissions, May 1980 melt
+  inclusions, degassed 2004–06 melt), the GPS deflation spheroid, the onset point source and the deep chamber of a
+  physics-based inversion, with the source of every value (cell 10 and `docs/DATA_SOURCES.md`, section 7).
+- `paper/`: scripts, results and figures of the five-volcano comparison (base runs, EVo degassing paths, Monte Carlo
+  uncertainty with partial rank correlations, numerical verification, the Mount St. Helens test of r_V).
+- Windows app 1.1.0: the full check (`--check-all`) covers the five ready-made volcanoes.
+
 ## [Windows app 1.0.1] — 2026-10-27
 ### Added
 - `windows_app/`: Windows desktop edition of the any-volcano notebook (PySide6), with installer and portable
