@@ -1,9 +1,9 @@
 | Volcano | Magma | SiO₂ | TiO₂ | Al₂O₃ | FeO* | MnO | MgO | CaO | Na₂O | K₂O | P₂O₅ | Material |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| La Fossa | rhyolite | 73.54 | 0.13 | 13.10 | 2.21 | 0.07 | 0.34 | 1.02 | 4.35 | 4.95 | 0.04 | GS91-50c, 1888–90 eruption; Clocchiatti et al. 1994 |
-| La Fossa | trachyte | 61.60 | 0.61 | 17.51 | 4.30 | 0.10 | 1.25 | 2.25 | 4.42 | 7.25 | 0.22 | Palizzi pumices; Clocchiatti et al. 1994 |
-| La Fossa | latite | 57.45 | 0.61 | 16.83 | 6.60 | 0.14 | 2.58 | 5.17 | 3.81 | 5.67 | 0.43 | GS91-17 Pietre Cotte; Gioncada et al. 1998 |
-| La Fossa | shoshonite | 53.79 | 0.70 | 15.08 | 8.16 | 0.16 | 4.70 | 7.67 | 3.55 | 4.89 | 0.39 | GS91-66 Vulcanello I; Fusillo et al. 2015 |
+| La Fossa | rhyolite | 73.54 | 0.13 | 13.10 | 2.21 | 0.07 | 0.34 | 1.02 | 4.35 | 4.95 | 0.04 | GS91-50c, 1888–90 eruption; Gioncada et al. 1998, Table 1 |
+| La Fossa | trachyte | 61.60 | 0.61 | 17.51 | 4.30 | 0.10 | 1.25 | 2.25 | 4.42 | 7.25 | 0.22 | Palizzi pumices; Gioncada et al. 1998, Table 1 |
+| La Fossa | latite | 57.45 | 0.61 | 16.83 | 6.60 | 0.14 | 2.58 | 5.17 | 3.81 | 5.67 | 0.43 | GS91-17 Pietre Cotte; Gioncada et al. 1998, Table 1 |
+| La Fossa | shoshonite | 53.79 | 0.70 | 15.08 | 8.16 | 0.16 | 4.70 | 7.67 | 3.55 | 4.89 | 0.39 | GS91-66 Vulcanello I; Gioncada et al. 1998, Table 1 |
 | Etna | primitive | 47.15 | 1.62 | 15.65 | 10.46 | 0.18 | 7.53 | 11.73 | 2.97 | 1.75 | 0.44 | Primitive 2002 basalt (lapilli, 21 Nov 2002) |
 | Etna | ponding | 48.16 | 1.62 | 18.23 | 9.63 | 0.17 | 4.65 | 9.92 | 4.03 | 2.19 | 0.55 | Evolved 2002 magma ponding at 4–6 km b.s.l. |
 | Etna | degassed | 50.04 | 2.06 | 16.22 | 10.48 | 0.23 | 3.23 | 7.43 | 4.41 | 3.5 | 1.04 | Degassed shallow melt (2002 matrix glass) |

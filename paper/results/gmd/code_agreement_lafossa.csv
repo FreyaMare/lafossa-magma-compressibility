@@ -1,0 +1,11 @@
+quantity,max_rel_diff,worst_row
+P_MPa,2.220446049250313e-16,2021 source · Yang
+P_sat_MPa,0.0004970036577182091,Shallow · Mogi
+phi,5.551115123125783e-16,2021 source · Yang
+beta_m,0.0,Shallow · Mogi
+beta_c,2.220446049250313e-16,Intermediate · penny 0.5
+rV,2.220446049250313e-16,Deep · Mogi
+uz3_0km_mm,2.6554169973991293e-09,Deep · penny 0.5 km
+uz3_1km_mm,1.038273023112879e-09,Deep · penny 0.5 km
+uz3_2km_mm,2.0152587376642828e-09,Deep · penny 0.5 km
+dVc3_m3,2.220446049250313e-16,Shallow · penny 2 km

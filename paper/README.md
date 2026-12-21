@@ -52,3 +52,34 @@ nb.ns["run_evo_state"]("noCO2", 232.1046)["P_sat_MPa"]    # about 108 MPa: no ga
 ```
 
 The figures were drawn from these tables with matplotlib.
+
+## Article for Geoscientific Model Development: both codes, the La Fossa thesis and four volcanoes
+
+Material of the article *From volatile budget to surface uplift with lafossa-magma-compressibility v1.1.0 and the
+Volcano Compressibility Agent v1.0.0: La Fossa thesis results and validation at four volcanoes* (F. Mohammadian).
+It uses the results above and adds the following.
+
+| Path | What it is |
+|---|---|
+| `scripts/agent_lafossa.py` | Runs the chain of the Volcano Compressibility Agent on its thesis dataset (no research stage, no API key), checks r_V and the uplift against the values printed in the thesis, and writes the thesis tables (Section 3, Table 4). |
+| `scripts/code_agreement.py` | Compares the two codes: La Fossa (13 thesis configurations) and Campi Flegrei and Kīlauea (7 reservoirs) (Section 5.2). |
+| `scripts/validate_observations.py` | Tests against published observations: EVo saturation pressures against inclusion entrapment pressures, observed volume ratios against r_V with the shear modulus that reproduces each, and the Campi Flegrei closure (Section 4, Table 13). |
+| `scripts/plot_figures.py` | Figures 2–5 from the result tables (Figure 1 is a diagram in the article). |
+| `results/gmd/` | Output of the three analysis scripts. |
+| `figures/gmd_fig2_degassing_paths.png` … `figures/gmd_fig5_uncertainty_sensitivity.png` | Figures 2–5 of the article. |
+
+Reproducing, from the root of this repository, with the agent and EVo at the thesis commit next to it:
+
+```bash
+git clone https://github.com/FreyaMare/volcano-compressibility-agent ../volcano-compressibility-agent
+git clone https://github.com/pipliggins/EVo ../EVo && git -C ../EVo checkout 2487939
+pip install numpy scipy pandas matplotlib pydantic pyyaml "ruamel.yaml" mpmath dmodelspy==0.2
+python paper/scripts/validate_observations.py paper/results/gmd   # about 2 s
+python paper/scripts/agent_lafossa.py paper/results/gmd           # about 4 s
+python paper/scripts/code_agreement.py paper/results/gmd          # about 20 s
+python paper/scripts/plot_figures.py                              # about 4 s
+```
+
+Other locations of the agent and EVo can be given with the environment variables `VOLCANO_AGENT_DIR` and
+`VOLCANO_AGENT_EVO_DIR`. Run from fresh processes, these scripts return the files in `results/gmd/` and the four
+figures exactly.

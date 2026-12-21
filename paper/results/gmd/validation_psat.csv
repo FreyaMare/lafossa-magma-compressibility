@@ -1,0 +1,9 @@
+volcano,magma,P_sat_EVo_MPa,published_lo_MPa,published_hi_MPa,within_range,ratio_to_nearest_bound,source
+La Fossa,RHYOLITE,29.785189291,30.0,60.0,False,0.9928396430333333,fluid-inclusion barometry of the shallow reservoir (Clocchiatti et al. 1994)
+Etna,ETNA_PRIMITIVE,359.687369725,200.0,425.0,True,1.0,primitive inclusions of 2002 (Spilliaert et al. 2006)
+Etna,ETNA_PONDING,193.658364214,170.0,220.0,True,1.0,ponding-cluster inclusions of 2002 (Spilliaert et al. 2006)
+Etna,ETNA_DEGASSED,43.950397357,25.0,50.0,True,1.0,evolved embayments of 2002 (Spilliaert et al. 2006)
+Campi Flegrei,CF_TRACHYTE,329.989648588,107.0,211.0,False,1.563931983829384,Agnano-Monte Spina inclusions (Arienzo et al. 2010; Petrelli et al. 2023)
+Campi Flegrei,CF_TRACHYBASALT,191.324208147,61.0,212.0,True,1.0,Minopoli 2 and Fondo Riccio inclusions (Petrelli et al. 2023)
+Kīlauea,KIL_STORED,35.518509431,2.0,100.0,True,1.0,2018 inclusions; bubble-free ones about 58 MPa (Lerner et al. 2021)
+Mount St. Helens,MSH_2004MI,65.499673722,68.5,68.5,True,0.956199616379562,"pH2O of inclusion SH304-4-2 (Blundy et al. 2008, Table 2)"
