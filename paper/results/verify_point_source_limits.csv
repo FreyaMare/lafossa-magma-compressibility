@@ -1,0 +1,17 @@
+test,x,ratio
+McTigue/Mogi,0.02,1.0000082608695655
+McTigue/Mogi,0.05,1.000129076086957
+McTigue/Mogi,0.1,1.0010326086956527
+McTigue/Mogi,0.2,1.0082608695652178
+McTigue/Mogi,0.3,1.0278804347826087
+McTigue/Mogi,0.4,1.0660869565217397
+McTigue/Mogi,0.5,1.1290760869565222
+McTigue/Mogi,0.6,1.2230434782608697
+"Yang/Mogi (vertical prolate, r_eq/d = 0.1)",0.2,0.234675943493581
+"Yang/Mogi (vertical prolate, r_eq/d = 0.1)",0.4,0.3610333777986809
+"Yang/Mogi (vertical prolate, r_eq/d = 0.1)",0.6,0.545892145812587
+"Yang/Mogi (vertical prolate, r_eq/d = 0.1)",0.8,0.7657311579889514
+"Yang/Mogi (vertical prolate, r_eq/d = 0.1)",0.9,0.8813575494702214
+"Yang/Mogi (vertical prolate, r_eq/d = 0.1)",0.99,0.9852049563390117
+"Yang/Mogi (vertical prolate, r_eq/d = 0.1)",0.999,0.9954789603909173
+beta_c spheroid(A=1) / sphere,1.0,1.003333333333332

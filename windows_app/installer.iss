@@ -1,6 +1,6 @@
 ; Inno Setup script of the installer (compiled by build_windows.bat after PyInstaller has built dist\MagmaUplift)
 #define MyAppName "Magma Compressibility and Surface Uplift"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.1.0"
 #define MyAppExe "MagmaUplift.exe"
 
 [Setup]

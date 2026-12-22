@@ -112,7 +112,7 @@ def guide_html(specs):
     # ------------------------------------------------------------------ 1 quick start
     steps = [
         ("Load an example", f"Click {_btn('Examples ▾')} and choose a volcano: <b>La Fossa</b> (Vulcano, the worked "
-                            "example of the thesis), <b>Etna</b>, <b>Campi Flegrei</b> or <b>Kīlauea</b>. The tables are "
+                            "example of the thesis), <b>Etna</b>, <b>Campi Flegrei</b>, <b>Kīlauea</b> or <b>Mount St. Helens</b>. The tables are "
                             "filled with published values. (At the very first start La Fossa is already loaded.)"),
         ("Look at the inputs", f"Open the <b>{T['magmas']}</b> tab (one column per magma) and the "
                                f"<b>{T['reservoirs']}</b> tab (one row per reservoir). You can change any value."),
@@ -336,7 +336,7 @@ def guide_html(specs):
                "(2002, 2020); Nash et al. (2019); Liu et al. (2007); Libourel et al. (2003); Spera (2000).</li>"
                "<li><b>La Fossa example:</b> Gioncada et al. (1998); Clocchiatti et al. (1994); Fusillo et al. (2015); "
                "Paonita et al. (2013); Di Traglia et al. (2023, <i>GRL</i> 50, e2023GL104952); Heap et al. (2020). "
-               "The sources of the Etna, Campi Flegrei and Kīlauea values are listed in the Report (input check).</li>"
+               "The sources of the Etna, Campi Flegrei, Kīlauea and Mount St. Helens values are listed in the Report (input check).</li>"
                "</ul><p><b>Assumptions.</b> Homogeneous, isotropic elastic half-space with a flat surface; static "
                "end-state displacements; ideal-gas β<sub>gas</sub> = 1/P with the gas composition frozen during "
                "pressurisation (EVo's equilibrium β<sub>m</sub> is reported as an upper bound); the spheroid "

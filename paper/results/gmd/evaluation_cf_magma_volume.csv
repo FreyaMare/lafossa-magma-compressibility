@@ -1,0 +1,7 @@
+item,rV,magma_volume_lo_m3,magma_volume_hi_m3
+"2018–23 shallow source · sill, frozen",1.0155021515460283,62554932.535235345,62554932.535235345
+"2018–23 shallow source · sill, equilibrium",1.0220428675371795,62957840.64029026,62957840.64029026
+"Shallow source as a sphere (same magma and V0), frozen",3.183336853688711,196093550.1872246,196093550.1872246
+"Shallow source as a sphere (same magma and V0), equilibrium",4.104537129056324,252839487.1498696,252839487.1498696
+magma and gas entering the shallow source (their scenario E),,60000000.0,60000000.0
+magma rising from 8 km to release the water (their scenario D),,170000000.0,220000000.0

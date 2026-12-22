@@ -14,7 +14,12 @@ Windows 10 or 11 (64-bit), about 300 MB of disk space. Python is not needed. Win
 
 ### Getting started
 
-Click **Examples ▾** (La Fossa, Etna, Campi Flegrei, Kīlauea), press **▶ Run** (F5), and read the **Results** and **Report** tabs. The **User guide** tab explains every step, every table row and column, and how to describe your own volcano.
+Click **Examples ▾** (La Fossa, Etna, Campi Flegrei, Kīlauea, Mount St. Helens), press **▶ Run** (F5), and read the **Results** and **Report** tabs. The **User guide** tab explains every step, every table row and column, and how to describe your own volcano.
+
+### What's new in 1.1.0
+
+- New ready-made volcano: **Mount St. Helens** (2004–2008 dome-building eruption), with three volatile states of the stored dacite melt and the published deflation sources; its erupted volumes can be set against the geodetic volume losses as an independent test of r_V.
+- The full check now covers the five ready-made volcanoes.
 
 ### What's new in 1.0.1
 
@@ -24,7 +29,7 @@ Click **Examples ▾** (La Fossa, Etna, Campi Flegrei, Kīlauea), press **▶ Ru
 
 ### Verified
 
-Each build is installed and tested on Windows by the repository's workflow: the four ready-made volcanoes and a test volcano that uses every EVo mode reproduce the notebook results to within 10⁻¹⁵ (rounding), and the EVo calculator, the uplift map and the window are checked.
+Each build is installed and tested on Windows by the repository's workflow: the five ready-made volcanoes and a test volcano that uses every EVo mode reproduce the notebook results to within 10⁻¹⁵ (rounding), and the EVo calculator, the uplift map and the window are checked.
 
 ### Licence
 

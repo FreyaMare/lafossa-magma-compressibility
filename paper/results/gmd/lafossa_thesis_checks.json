@@ -1,0 +1,69 @@
+{
+ "consistency": [
+  {
+   "test": "\u03b2<sub>c</sub>\u00b7\u03bc of the source vs value implied by published \u0394V, \u0394P, V<sub>0</sub>",
+   "kind": "consistency",
+   "this": 0.9779752499999995,
+   "ref": 0.976356332400265,
+   "agreement": "+0.2%"
+  },
+  {
+   "test": "\u0394V<sub>c</sub> at the published \u0394P = 8.48 MPa",
+   "kind": "consistency",
+   "this": 73229.22195959995,
+   "ref": 73108.0,
+   "agreement": "+0.2%"
+  },
+  {
+   "test": "Uplift above the centroid for the published \u0394V<sub>c</sub>",
+   "kind": "consistency",
+   "this": 36.8303658053609,
+   "ref": NaN,
+   "agreement": "36.8 mm at centre, 3.8 mm at 1 km, 0.87 mm at 2 km"
+  }
+ ],
+ "verification": [
+  {
+   "test": "Crack \u0394V vs Sneddon full-space solution, a/d = 0.1",
+   "kind": "verification",
+   "this": 1.0005241798701185,
+   "ref": 1.0,
+   "agreement": "0.1%"
+  },
+  {
+   "test": "Crack free-surface amplification, a/d = 1",
+   "kind": "verification",
+   "this": 1.286197218156801,
+   "ref": 1.286,
+   "agreement": "0.0% (thesis value 1.286)"
+  },
+  {
+   "test": "Crack central uplift vs point-sill limit (a/d = 0.04)",
+   "kind": "verification",
+   "this": 0.9984025591370426,
+   "ref": 1.0,
+   "agreement": "0.2%"
+  },
+  {
+   "test": "Spheroid \u03b2<sub>c</sub>\u00b7\u03bc at A = 0.99 vs exact sphere 0.750",
+   "kind": "verification",
+   "this": 0.7527749999999994,
+   "ref": 0.75,
+   "agreement": "+0.4%"
+  },
+  {
+   "test": "Spheroid (A = 0.99) central uplift vs Mogi",
+   "kind": "verification",
+   "this": 0.985348552882875,
+   "ref": 1.0,
+   "agreement": "1.5%"
+  },
+  {
+   "test": "Mogi uplift at r = 0 vs (1\u2212\u03bd)\u0394V/(\u03c0d\u00b2)",
+   "kind": "verification",
+   "this": 0.9999999999999998,
+   "ref": 1.0,
+   "agreement": "exact"
+  }
+ ]
+}

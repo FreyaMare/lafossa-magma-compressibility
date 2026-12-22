@@ -1,0 +1,13 @@
+level,mu_GPa,nu,rV,uz_max_mm,dP_for_target
+Shallow La Fossa reservoir,5.0,0.15,1.8,375.78250452253064,
+Shallow La Fossa reservoir,5.0,0.25,1.8,331.57279810811525,
+Shallow La Fossa reservoir,5.0,0.35,1.8,287.36309169369997,
+Shallow La Fossa reservoir,10.0,0.15,2.6,260.15711851559814,
+Shallow La Fossa reservoir,10.0,0.25,2.6,229.55039869023366,
+Shallow La Fossa reservoir,10.0,0.35,2.6,198.94367886486918,
+Shallow La Fossa reservoir,20.0,0.15,4.2,161.04964479537028,
+Shallow La Fossa reservoir,20.0,0.25,4.2,142.10262776062086,
+Shallow La Fossa reservoir,20.0,0.35,4.2,123.15561072587141,
+Shallow La Fossa reservoir,40.0,0.15,7.4,91.40655515412907,
+Shallow La Fossa reservoir,40.0,0.25,7.4,80.65284278305506,
+Shallow La Fossa reservoir,40.0,0.35,7.4,69.89913041198106,
