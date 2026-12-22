@@ -5,9 +5,9 @@
     python paper/scripts/evaluate_uncertainty.py summary [out_dir]                      # combine and compare
 
 Latin hypercube over the ranges of fivevolc.MC_RANGES with EVo run again for every sample. Cases 0-8 are the nine
-reservoirs of run_mc.py with the same seeds, so their frozen r_V are those of results/mc_samples.csv; cases 9-14 are
-the further reservoirs that the comparison with observations needs. The Kilauea supply magma takes about 6 s per
-sample, the other magmas less than 0.1 s: give the slow cases (6, 13, 14) to separate processes.
+reservoirs of run_mc.py with the same seeds, so their frozen r_V are those of results/mc_samples.csv; cases 9-13 are
+the further reservoirs that the comparison with observations needs. The Kilauea supply magma takes about 7 s per
+sample, the other magmas 0.02-0.2 s: give the two slow cases (6 and 13) to separate processes.
 """
 import glob
 import os
@@ -26,8 +26,7 @@ MORE = [("Etna", "Lava-fountain source · degassed", None),
         ("Campi Flegrei", "2018–23 shallow source · sill", None),
         ("Mount St. Helens", "Deflation source · 1980 inclusions", None),
         ("Kīlauea", "HMM · McTigue sphere", None),
-        ("Kīlauea", "HMM · McTigue sphere", "KIL_SUPPLY"),
-        ("Kīlauea", "South Caldera · sill", None)]
+        ("Kīlauea", "HMM · McTigue sphere", "KIL_SUPPLY")]
 ALL = [(v, r, None) for v, r in CASES] + MORE
 X_C = (0.40, 0.50)                 # phenocryst volume fraction of the 2004-06 dacite (Pallister et al. 2008)
 NINE = [r for _, r in CASES]
@@ -74,8 +73,10 @@ def summary(out="paper_results"):
             d = pd.read_csv(f)
             S[(volc, label(res, resident))] = d
     ok = {k: d[d.engine.astype(str).str.startswith(("EVo", "analytical")) & np.isfinite(d.rV)] for k, d in S.items()}
-    for k in [k for k in ok if k[0] == "Mount St. Helens"]:
-        ok[(k[0], k[1] + ", 40–50 vol% crystals")] = with_crystals(ok[k], 20261300 + len(ok))
+    for i, (volc, res, resident) in enumerate(ALL):                    # one seed per case, whatever cases are present
+        k = (volc, label(res, resident))
+        if volc == "Mount St. Helens" and k in ok:
+            ok[(volc, k[1] + ", 40–50 vol% crystals")] = with_crystals(ok[k], 20261300 + i)
     cf = ("Campi Flegrei", "2018–23 shallow source · sill")
     if cf in ok:                    # the same magma state in a sphere: beta_c = 3/(4 mu), mu = 10 GPa x its factor
         d = ok[cf].copy()

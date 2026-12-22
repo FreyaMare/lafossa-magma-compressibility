@@ -70,7 +70,7 @@ values are identical in both.
 | `scripts/evaluate_observations.py` | Observed volume ratios and the 2018 magma compressibility of Kīlauea against the chain, with the shear modulus that reproduces each ratio; EVo saturation pressures against published entrapment pressures; the half-space against the finite-element model, and the magma volume, at Campi Flegrei (Section 4, Tables 13 and 14). |
 | `scripts/msh_test.py` | Mount St. Helens with 0, 30 and 45 vol% crystals (Section 4.5). |
 | `scripts/model_tests.py` | Tests of the equilibrium limit, of ideal-gas against real-gas volumes, of EVo's alternative CO₂ solubility law and of the major elements (Sections 2.1, 4.4 and 5.3, Table 16). |
-| `scripts/evaluate_uncertainty.py` | Monte Carlo propagation for fifteen reservoirs (500 Latin-hypercube samples each) and the share of samples inside each observed range (Sections 4.6 and 5.3, Tables 13 and 17). |
+| `scripts/evaluate_uncertainty.py` | Monte Carlo propagation for fourteen reservoirs (500 Latin-hypercube samples each) and the share of samples inside each observed range (Sections 4.6 and 5.3, Tables 13 and 17). |
 | `scripts/plot_figures.py` | Figures 2–5 from the result tables (Figure 1 is a diagram in the article). |
 | `scripts/article_tables.py` | Prints Tables 13, 16 and 17 from the result files (`results/gmd/tables_13_16_17.md`). |
 | `results/gmd/base_results.csv` | The chain for all 30 reservoirs, with both equilibrium columns. |
@@ -88,14 +88,14 @@ python paper/scripts/code_agreement.py paper/results/gmd          # about 20 s
 python paper/scripts/msh_test.py paper/results/gmd                # about 1 s
 python paper/scripts/evaluate_observations.py paper/results/gmd   # about 10 s
 python paper/scripts/model_tests.py paper/results/gmd             # about 4 min
-python paper/scripts/evaluate_uncertainty.py run paper/results/gmd 500       # @@MCTIME@@
+python paper/scripts/evaluate_uncertainty.py run paper/results/gmd 500       # about 2 h on one core
 python paper/scripts/evaluate_uncertainty.py summary paper/results/gmd
 python paper/scripts/article_tables.py paper/results/gmd          # about 1 s
 python paper/scripts/plot_figures.py                              # about 4 s
 ```
 
-`evaluate_uncertainty.py run` takes case numbers as further arguments, so that the three slow ones (6, 13 and 14, the
-CO₂-rich supply magma of Kīlauea) can run in separate processes. CoolProp is only used to check the compressibility
+`evaluate_uncertainty.py run` takes case numbers as further arguments, so that the two slow ones (6 and 13, the CO₂-rich
+supply magma of Kīlauea) can run in separate processes. CoolProp is only used to check the compressibility
 factors of H₂O and CO₂. Other locations of the agent and EVo can be given with the environment variables
 `VOLCANO_AGENT_DIR` and `VOLCANO_AGENT_EVO_DIR`. `base_results.csv` is written by
 `fivevolc.base_results(fivevolc.notebook())[0].to_csv(...)`.

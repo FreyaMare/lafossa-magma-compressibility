@@ -17,6 +17,7 @@ import matplotlib.ticker as mt                      # noqa: E402
 import numpy as np                                  # noqa: E402
 import pandas as pd                                 # noqa: E402
 from matplotlib.colors import TwoSlopeNorm          # noqa: E402
+from matplotlib.legend_handler import HandlerLine2D  # noqa: E402
 from matplotlib.lines import Line2D                 # noqa: E402
 from matplotlib.patches import Patch                # noqa: E402
 
@@ -190,13 +191,18 @@ def fig3(res, out):
     axB.set_xlabel("Shear modulus μ (GPa)")
     plt.setp(axB.get_yticklabels(), visible=False); axB.tick_params(axis="y", length=0)
     axB.set_title("Shear modulus that reproduces the ratio", loc="left")
-    fig.legend(handles=[Patch(color=grey, alpha=0.55, label="observed range"),
-                        Line2D([], [], color=dark, lw=1, label="central value"),
-                        Line2D([], [], marker="o", color=acc, lw=1.1, ms=5, label="frozen gas, 5–95 %"),
-                        Line2D([], [], ls="", marker="^", mfc="white", mec=acc, ms=5, label="equilibrium"),
-                        Line2D([], [], ls="", marker="D", color=dark, ms=4, label="input μ")],
-               loc="upper center", bbox_to_anchor=(0.6, 0.995), ncol=5, fontsize=7, frameon=False, handlelength=1.7,
-               columnspacing=1.2)
+    axA.legend(handles=[Patch(color=grey, alpha=0.55, label="observed range"),
+                        Line2D([], [], color=dark, lw=1, label="central observed value"),
+                        Line2D([], [], marker="o", color=acc, lw=1.1, ms=5, label="r$_V$, frozen gas, 5–95 %"),
+                        Line2D([], [], ls="", marker="^", mfc="white", mec=acc, ms=5, label="r$_V$, equilibrium")],
+               loc="lower left", bbox_to_anchor=(-0.02, 1.055), ncol=2, fontsize=7, frameon=False, handlelength=1.7,
+               columnspacing=1.0, borderaxespad=0.0)
+    capped = Line2D([0, 1], [0, 0], color=acc, lw=1.2, marker="|", ms=5, mew=1.0, label="equilibrium")
+    axB.legend(handles=[Line2D([], [], color=acc, lw=3.2, solid_capstyle="butt", label="frozen gas"), capped,
+                        Line2D([], [], ls="", marker="D", color=dark, ms=4.2, label="input modulus")],
+               handler_map={capped: HandlerLine2D(numpoints=2)},
+               loc="lower left", bbox_to_anchor=(-0.02, 1.055), ncol=3, fontsize=7, frameon=False, handlelength=1.5,
+               handletextpad=0.6, columnspacing=0.8, borderaxespad=0.0)
     for i, (_, q) in enumerate(psat.iterrows()):
         lo, hi = q.published_lo_MPa, q.published_hi_MPa
         if hi > lo:
@@ -299,7 +305,7 @@ def fig5(res, out):
     ms = pd.read_csv(os.path.join(res, "gmd", "mc_summary.csv")).set_index(["volcano", "reservoir"])
     ms = ms.loc[[(v, r) for v, r in zip(pr.volcano, pr.reservoir)]].reset_index()      # the nine of Table 17
     M = pr[inp].to_numpy(dtype=float)
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.5), gridspec_kw=dict(width_ratios=[0.8, 1.2], wspace=0.05))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.5), gridspec_kw=dict(width_ratios=[0.68, 1.32], wspace=0.05))
     y = np.arange(len(ms))[::-1]
     for i, r in enumerate(ms.itertuples()):
         c = vcol[r.volcano]
@@ -311,7 +317,7 @@ def fig5(res, out):
     ax1.xaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{v:g}")); ax1.xaxis.set_minor_formatter(mt.NullFormatter())
     ax1.set_xticks([1, 2, 5, 10, 20, 50]); ax1.set_xlim(0.9, 60); ax1.set_ylim(-0.6, len(ms) - 0.4)
     ax1.set_xlabel("r$_V$ (frozen gas)")
-    ax1.set_title("Spread of r$_V$ from the inputs", loc="left")
+    ax1.set_title("Spread of r$_V$", loc="left")
     im = ax2.imshow(M, cmap="RdBu_r", norm=TwoSlopeNorm(vmin=-1, vcenter=0, vmax=1), aspect="auto",
                     extent=(-0.5, len(inp) - 0.5, -0.5, len(ms) - 0.5))
     for i in range(M.shape[0]):
@@ -327,7 +333,7 @@ def fig5(res, out):
     cb = fig.colorbar(im, ax=ax2, pad=0.02, fraction=0.05); cb.set_label("PRCC with ln r$_V$")
     cb.set_ticks([-1, -0.5, 0, 0.5, 1])
     fig.subplots_adjust(left=0.225, right=0.925, bottom=0.12, top=0.89)
-    panel_letter(ax1, "a", dx=-0.66, dy=1.08); panel_letter(ax2, "b", dx=-0.02, dy=1.08)
+    panel_letter(ax1, "a", dx=-0.77, dy=1.08); panel_letter(ax2, "b", dx=-0.02, dy=1.08)
     path = os.path.join(out, "gmd_fig5_uncertainty_sensitivity.png")
     fig.savefig(path)
     plt.close(fig)

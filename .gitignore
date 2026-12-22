@@ -20,3 +20,6 @@ executed*.ipynb
 # OS
 .DS_Store
 Thumbs.db
+
+# per-case Monte Carlo files of paper/scripts/evaluate_uncertainty.py (combined in mc_samples.csv)
+paper/results/gmd/mc_cases/
