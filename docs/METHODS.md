@@ -15,7 +15,15 @@ $$\varphi = \frac{w_g/\rho_g}{w_g/\rho_g + (1-w_g)/\rho_l} \qquad (3.7)$$
 ## 3. Magma compressibility
 $$\beta_{gas} = 1/P \quad (3.10), \qquad \beta_m = \varphi\,\beta_{gas} + (1-\varphi)\,\beta_{liquid} \quad (3.12)$$
 The equilibrium (reactive) compressibility, including re-dissolution of vapour, is reported as a diagnostic upper bound:
-$$\beta_m^{eff} = -\,\Delta \ln \rho_{bulk} / \Delta P \qquad (3.13)$$
+$$\beta_m^{eff} = \Delta \ln \rho_{bulk} / \Delta P \quad \text{along the EVo path} \qquad (3.13)$$
+This is the definition of the thesis and of the La Fossa notebook. It holds the compression of EVo's own melt,
+$\beta_{l,EVo}$ (5.7–8.3 × 10⁻¹¹ Pa⁻¹ for the ready-made magmas), instead of the $\beta_{liquid}$ of the inputs. From
+version 1.1.0 the any-volcano notebook and the Windows app exchange one for the other, so that dissolving gas is the
+only difference from the frozen mixture and the result is always the larger of the two:
+$$\beta_{m,eq} = \Delta \ln \rho_b / \Delta P + (1-\varphi)\,(\beta_{liquid} - \beta_{l,EVo}), \qquad
+\rho_b = \frac{(1-\varphi)\,\rho_l}{1-w_g}$$
+$\beta_{l,EVo}$ is the isothermal compressibility of EVo's melt density (Lesher & Spera 2015) at the composition of the
+path point, dissolved H₂O and CO₂ included. For the 2021 La Fossa source the two definitions give $r_V$ = 42.3 and 42.4.
 
 ## 4. Chamber compressibility
 $$\beta_c = \frac{1}{V_0}\frac{dV_c}{dP} \qquad (3.14)$$
