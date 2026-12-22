@@ -1,4 +1,4 @@
-"""Mount St. Helens test of r_V (Section 5.3, Table 7 and Figure 7 of the article).
+"""Mount St. Helens test of r_V (GMD article, Sections 4.5 and 4.6, Table 13 and Figure 3).
 
 Observed r_V = V_e (rho_e/rho_M) (1 - recharge) / dV_c from published erupted and geodetic volumes
 (Mastin et al. 2008; Lisowski et al. 2008), with rho_M/rho_e = 1.0-1.2 and recharge 0-10 % of V_e.
@@ -9,6 +9,9 @@ averaging (beta_crystal = 2e-11 Pa^-1, Mastin et al. 2008):
 
     phi_b = phi (1 - x_c) / (1 - phi x_c),   w = 1 - x_c (1 - phi_b),
     beta_bulk = w beta_mg + (1 - w) beta_x,  r_V = 1 + beta_bulk / beta_c(mu).
+
+The equilibrium limit is the notebook's beta_m_equilibrium (v1.1.0). The files msh_*.csv directly in paper/results
+belong to the earlier article and use EVo's own path derivative for it; those in paper/results/gmd use this script.
 
 beta_c of the spheroid is proportional to 1/mu (Amoruso & Crescentini 2009), so the shear modulus that
 reproduces an observed ratio r is mu = mu_ref beta_c(mu_ref) (r - 1) / beta_bulk (closed form).
@@ -74,7 +77,7 @@ def main(out="paper_results"):
         st = ns["run_evo_state"](mk, P)
         phi = float(st["phi"])
         frozen = phi / (P * 1e6) + (1 - phi) * mag[mk]["beta_liquid"]
-        eq = st.get("beta_m_evo")
+        eq = st.get("beta_m_eq")
         eq = float(eq) if eq is not None and np.isfinite(eq) else frozen
         for x_c in X_C:
             for mode, bmg in (("frozen", frozen), ("equilibrium", eq)):

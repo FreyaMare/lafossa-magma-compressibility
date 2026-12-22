@@ -2,8 +2,8 @@
 
     python paper/scripts/plot_figures.py [results_folder] [figures_folder]
 
-Defaults: paper/results (with paper/results/gmd for the validation tables) and paper/figures. Writes
-gmd_fig2_degassing_paths.png, gmd_fig3_validation.png, gmd_fig4_numerical_verification.png and
+Defaults: paper/results (with paper/results/gmd for the evaluation tables) and paper/figures. Writes
+gmd_fig2_degassing_paths.png, gmd_fig3_evaluation.png, gmd_fig4_numerical_verification.png and
 gmd_fig5_uncertainty_sensitivity.png. Only NumPy, pandas and Matplotlib are needed.
 """
 import os
@@ -100,49 +100,47 @@ def fig2(res, out):
     return path
 
 
-# ------------------------------------------------------------------------------------- Figure 3: validation
+# ------------------------------------------------------------------------------------- Figure 3: evaluation
 def fig3(res, out):
     style((8, 7, 7))
     gmd = os.path.join(res, "gmd")
-    vt = pd.read_csv(os.path.join(gmd, "validation_volume_ratios.csv"))
-    psat = pd.read_csv(os.path.join(gmd, "validation_psat.csv"))
-    msh = pd.read_csv(os.path.join(res, "msh_consistent_mu.csv"))
-    mo = pd.read_csv(os.path.join(res, "msh_observed_ratios.csv")).set_index("window")
+    vt = pd.read_csv(os.path.join(gmd, "evaluation_volume_ratios.csv"))
+    mc = pd.read_csv(os.path.join(gmd, "mc_summary.csv")).set_index(["volcano", "reservoir"])
+    msh = pd.read_csv(os.path.join(gmd, "msh_consistent_mu.csv"))
+    oc = pd.read_csv(os.path.join(gmd, "msh_observed_ratios.csv")).set_index("window").loc["C"]
+    psat = pd.read_csv(os.path.join(gmd, "evaluation_psat.csv"))
+    law = pd.read_csv(os.path.join(gmd, "test_co2_law.csv")).drop_duplicates("magma").set_index("magma")
     grey, dark, acc = "#B8B8B8", "#4D4D4D", "#1F5FA8"
-
-    def g(case, conf, mode):
-        return vt[(vt.case == case) & (vt.configuration == conf) & (vt["mode"] == mode)].iloc[0]
-
-    c_cf, c_et, c_k97, c_k07 = ("Campi Flegrei, 2007-2023 unrest", "Etna, 2011-2012 lava fountains",
-                                "Kilauea, 1997 east-rift dike", "Kilauea, 2007 Father's Day intrusion")
     rows = []
 
-    def add(lab_, group, case, conf, gas):
-        fr = g(case, conf, "frozen" if gas else "bubble-free")
-        eq = g(case, conf, "equilibrium") if gas else None
-        rows.append(dict(label=lab_, group=group, obs=(fr.rV_obs_lo, fr.rV_obs_central, fr.rV_obs_hi),
-                         rv_fr=fr.rV_preset, rv_eq=(eq.rV_preset if eq is not None else np.nan),
-                         muf=(fr.mu_consistent_lo_GPa, fr.mu_consistent_hi_GPa),
-                         mue=((eq.mu_consistent_lo_GPa, eq.mu_consistent_hi_GPa) if eq is not None else None),
-                         mu_in=fr.mu_preset_GPa))
+    def add(label, group, case, conf):
+        d = vt[(vt.case == case) & (vt.configuration == conf)].set_index("mode")
+        fr = d.loc["frozen"] if "frozen" in d.index else d.loc["bubble-free"]
+        eq = d.loc["equilibrium"] if "equilibrium" in d.index else None
+        m = mc.loc[(fr.volcano, conf)]
+        rows.append(dict(label=label, group=group, obs=(fr.rV_obs_lo, fr.rV_obs_central, fr.rV_obs_hi), rv=fr.rV,
+                         rve=eq.rV if eq is not None else np.nan, mc=(m.rV_p05, m.rV_p95), mu=(fr.mu_lo_GPa, fr.mu_hi_GPa),
+                         mue=(eq.mu_lo_GPa, eq.mu_hi_GPa) if eq is not None else None, mu_in=fr.mu_input_GPa))
 
-    add("equant source", "Campi Flegrei 2007–2023", c_cf, "SPHERE at 3.9 km (same magma and V0)", True)
-    add("2-km crack", "Campi Flegrei 2007–2023", c_cf, "2018–23 shallow source · sill", True)
-    add("degassed, bubble-free", "Etna 2011–2012", c_et, "Lava-fountain source · degassed", False)
-    add("ponding magma, gas-rich", "Etna 2011–2012", c_et, "Lava-fountain source · gas-rich", True)
-    for case, grp in ((c_k97, "Kīlauea 1997"), (c_k07, "Kīlauea 2007")):
-        add("SC sphere, supply, gas", grp, case, "South Caldera · McTigue sphere", True)
-        add("HMM spheroid, stored", grp, case, "HMM · prolate spheroid", False)
-    oc = mo.loc["C"]
-    for magma, lab_, gas in (("MSH_EMISSIONS", "45 % crystals, emission budget", True),
-                             ("MSH_2004MI", "45 % crystals, degassed melt", False)):
-        f = msh[(msh.magma == magma) & (msh.x_c == 0.45) & (msh["mode"] == "frozen")].iloc[0]
-        e = msh[(msh.magma == magma) & (msh.x_c == 0.45) & (msh["mode"] == "equilibrium")].iloc[0]
-        rows.append(dict(label=lab_, group="Mount St. Helens 2004–06", obs=(oc.rV_obs_lo, oc.rV_obs_central, oc.rV_obs_hi),
-                         rv_fr=f.rV_at_30GPa, rv_eq=(e.rV_at_30GPa if gas else np.nan), muf=(f.mu_C_lo, f.mu_C_hi),
-                         mue=((e.mu_C_lo, e.mu_C_hi) if gas else None), mu_in=30.0))
+    et = "Etna, 2011-2012 lava fountains"
+    add("degassed melt, no gas", "Etna 2011–2012", et, "Lava-fountain source · degassed")
+    add("ponding magma, gas", "Etna 2011–2012", et, "Lava-fountain source · gas-rich")
+    for case, grp in (("Kilauea, 1997 east-rift dike", "Kīlauea 1997"),
+                      ("Kilauea, 2007 Father's Day intrusion", "Kīlauea 2007")):
+        add("HMM, magma of inclusions", grp, case, "HMM · McTigue sphere")
+        add("HMM, supply magma", grp, case, "HMM · McTigue sphere [KIL_SUPPLY]")
+        add("SC sphere, supply magma", grp, case, "South Caldera · McTigue sphere")
+    for magma, res_, label in (("MSH_2004MI", "Deflation source · degassed 2004 melt", "degassed melt, no gas"),
+                               ("MSH_EMISSIONS", "Deflation source · emissions budget", "gas-emission budget"),
+                               ("MSH_1980MI", "Deflation source · 1980 inclusions", "1980 inclusions")):
+        d = msh[(msh.magma == magma) & (msh.x_c == 0.45)].set_index("mode")
+        f, e, gas = d.loc["frozen"], d.loc["equilibrium"], magma != "MSH_2004MI"
+        m = mc.loc[("Mount St. Helens", res_ + ", 40–50 vol% crystals")]
+        rows.append(dict(label=label, group="Mount St. Helens 2004–06",
+                         obs=(oc.rV_obs_lo, oc.rV_obs_central, oc.rV_obs_hi), rv=f.rV_at_30GPa,
+                         rve=e.rV_at_30GPa if gas else np.nan, mc=(m.rV_p05, m.rV_p95), mu=(f.mu_C_lo, f.mu_C_hi),
+                         mue=(e.mu_C_lo, e.mu_C_hi) if gas else None, mu_in=30.0))
     R = pd.DataFrame(rows)
-    R["rv_eq"] = pd.to_numeric(R["rv_eq"], errors="coerce").astype(float)
     ys, heads, yy = [], {}, 0.0                    # a header line above each group, then its rows
     for grp in R.group.unique():
         heads[grp] = yy; yy += 0.95
@@ -152,76 +150,77 @@ def fig3(res, out):
     R["y"] = ys
     names = {"RHYOLITE": "La Fossa rhyolite", "ETNA_PRIMITIVE": "Etna primitive", "ETNA_PONDING": "Etna ponding",
              "ETNA_DEGASSED": "Etna degassed", "CF_TRACHYTE": "Campi Flegrei trachyte",
-             "CF_TRACHYBASALT": "Campi Flegrei trachybasalt", "KIL_STORED": "Kīlauea stored",
+             "CF_TRACHYBASALT": "Campi Flegrei trachybasalt", "KIL_STORED": "Kīlauea, inclusions",
              "MSH_2004MI": "Mount St. Helens 2004–06 melt"}
-    fig = plt.figure(figsize=(7.2, 7.9))
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.6, 1.0], width_ratios=[1.0, 1.0], hspace=0.34, wspace=0.07,
+    fig = plt.figure(figsize=(7.2, 8.0))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.75, 1.0], width_ratios=[1.0, 1.0], hspace=0.30, wspace=0.07,
                           left=0.235, right=0.985, top=0.905, bottom=0.065)
     axA = fig.add_subplot(gs[0, 0]); axB = fig.add_subplot(gs[0, 1], sharey=axA); axC = fig.add_subplot(gs[1, :])
     for grp, sub in R.groupby("group", sort=False):
         lo, c, hi = sub.obs.iloc[0]
         y0, y1 = sub["y"].min() - 0.42, sub["y"].max() + 0.42
-        axA.fill_betweenx([y0, y1], lo, hi if hi > lo else lo * 1.015, color=grey, alpha=0.55, lw=0, zorder=1)
-        axA.plot([c, c], [y0, y1], color=dark, lw=1.0, zorder=2)
+        axA.fill_betweenx([y0, y1], lo, hi, color=grey, alpha=0.55, lw=0, zorder=1)
+        if np.isfinite(c):
+            axA.plot([c, c], [y0, y1], color=dark, lw=1.0, zorder=2)
         for ax in (axA, axB):
             ax.axhline(heads[grp] - 0.15, color="#E6E6E6", lw=0.6, zorder=0)
         axA.text(-0.03, heads[grp] + 0.1, grp, transform=axA.get_yaxis_transform(), ha="right", va="center",
                  fontsize=7, fontweight="bold")
     for _, r in R.iterrows():
-        axA.plot(r["rv_fr"], r["y"], "o", ms=5.2, color=acc, zorder=4)
-        if pd.notna(r["rv_eq"]):
-            axA.plot(r["rv_eq"], r["y"], "^", ms=5.4, mfc="white", mec=acc, mew=1.1, zorder=4)
-    axA.set_xscale("log"); axA.set_xlim(0.9, 40)
-    axA.set_xticks([1, 2, 5, 10, 20]); axA.xaxis.set_major_formatter(mt.FuncFormatter(lambda v, p: f"{v:g}"))
-    axA.xaxis.set_minor_formatter(mt.NullFormatter())
+        axA.plot(r["mc"], [r["y"]] * 2, color=acc, lw=1.1, zorder=3)
+        axA.plot(r["rv"], r["y"], "o", ms=5.2, color=acc, zorder=4)
+        if np.isfinite(r["rve"]):
+            axA.plot(r["rve"], r["y"], "^", ms=5.4, mfc="white", mec=acc, mew=1.1, zorder=5)
+        for rng, dy, lw, cap in ((r["mu"], -0.13, 3.2, False), (r["mue"], 0.19, 1.2, True)):
+            if not isinstance(rng, tuple):
+                continue
+            axB.plot(rng, [r["y"] + dy] * 2, color=acc, lw=lw, solid_capstyle="butt", zorder=3)
+            if cap:
+                for x in rng:
+                    axB.plot([x, x], [r["y"] + dy - 0.12, r["y"] + dy + 0.12], color=acc, lw=1.0, zorder=3)
+        axB.plot(r["mu_in"], r["y"], "D", ms=4.2, color=dark, zorder=4)
+    fmt = mt.FuncFormatter(lambda v, p: f"{v:g}")
+    axA.set_xscale("log"); axA.set_xlim(0.95, 45); axA.set_xticks([1, 2, 5, 10, 20])
+    axB.set_xscale("log"); axB.set_xlim(0.055, 90); axB.set_xticks([0.1, 1, 10])
+    for ax in (axA, axB):
+        ax.xaxis.set_major_formatter(fmt); ax.xaxis.set_minor_formatter(mt.NullFormatter())
     axA.set_xlabel("Volume ratio (erupted or intruded / geodetic)")
     axA.set_yticks(R["y"]); axA.set_yticklabels(R["label"]); axA.set_ylim(R["y"].max() + 0.7, -0.4)
-    axA.set_title("Observed ratio and r_V of the chain", loc="left")
-    for _, r in R.iterrows():
-        lo, hi = r["muf"]
-        if hi / lo > 1.0001:
-            axB.plot([lo, hi], [r["y"] - 0.12] * 2, color=acc, lw=3.2, solid_capstyle="butt", zorder=3)
-        else:
-            axB.plot(lo, r["y"] - 0.12, "o", color=acc, ms=4.5, zorder=3)
-        mue = r["mue"]
-        if isinstance(mue, tuple):
-            lo2, hi2 = mue
-            if hi2 / lo2 > 1.0001:
-                axB.plot([lo2, hi2], [r["y"] + 0.18] * 2, color=acc, lw=1.2, zorder=3)
-                for xv in (lo2, hi2):
-                    axB.plot([xv, xv], [r["y"] + 0.06, r["y"] + 0.30], color=acc, lw=1.0, zorder=3)
-            else:
-                axB.plot(lo2, r["y"] + 0.18, "^", mfc="white", mec=acc, ms=4.5, zorder=3)
-        axB.plot(r["mu_in"], r["y"], "D", ms=4.2, color=dark, zorder=4)
-    axB.set_xscale("log"); axB.set_xlim(0.05, 3000)
-    axB.set_xticks([0.1, 1, 10, 100, 1000]); axB.xaxis.set_major_formatter(mt.FuncFormatter(lambda v, p: f"{v:g}"))
-    axB.xaxis.set_minor_formatter(mt.NullFormatter())
+    axA.set_title("Observed ratio and r$_V$ of the chain", loc="left")
     axB.set_xlabel("Shear modulus μ (GPa)")
     plt.setp(axB.get_yticklabels(), visible=False); axB.tick_params(axis="y", length=0)
-    axB.set_title("Shear modulus that reproduces it", loc="left", pad=4)
+    axB.set_title("Shear modulus that reproduces the ratio", loc="left")
     fig.legend(handles=[Patch(color=grey, alpha=0.55, label="observed range"),
-                        Line2D([], [], color=dark, lw=1, label="observed median"),
-                        Line2D([], [], ls="", marker="o", color=acc, ms=5, label="chain, frozen gas"),
-                        Line2D([], [], ls="", marker="^", mfc="white", mec=acc, ms=5, label="chain, equilibrium"),
+                        Line2D([], [], color=dark, lw=1, label="central value"),
+                        Line2D([], [], marker="o", color=acc, lw=1.1, ms=5, label="frozen gas, 5–95 %"),
+                        Line2D([], [], ls="", marker="^", mfc="white", mec=acc, ms=5, label="equilibrium"),
                         Line2D([], [], ls="", marker="D", color=dark, ms=4, label="input μ")],
-               loc="upper center", bbox_to_anchor=(0.6, 0.995), ncol=5, fontsize=7, frameon=False, handlelength=1.4,
+               loc="upper center", bbox_to_anchor=(0.6, 0.995), ncol=5, fontsize=7, frameon=False, handlelength=1.7,
                columnspacing=1.2)
-    for i, (_, p) in enumerate(psat.iterrows()):
-        lo, hi = p.published_lo_MPa, p.published_hi_MPa
+    for i, (_, q) in enumerate(psat.iterrows()):
+        lo, hi = q.published_lo_MPa, q.published_hi_MPa
         if hi > lo:
             axC.plot([lo, hi], [i, i], color=grey, lw=5.5, solid_capstyle="butt", zorder=1)
         else:
             axC.plot(lo, i, "s", color=grey, ms=6, zorder=1)
-        axC.plot(p.P_sat_EVo_MPa, i, "o", color=acc, ms=5, zorder=3)
+        axC.plot(q.P_sat_EVo_MPa, i, "o", color=acc, ms=5, zorder=3)
+        alt = law.P_sat_eguchi.get(q.magma, np.nan)
+        if np.isfinite(alt):
+            axC.plot(alt, i, "o", mfc="white", mec=acc, mew=1.1, ms=5, zorder=2)
     axC.set_yticks(range(len(psat))); axC.set_yticklabels([names[m] for m in psat.magma])
     axC.set_ylim(len(psat) - 0.4, -0.6)
-    axC.set_xlim(0, 450); axC.set_xlabel("Pressure (MPa)")
-    axC.set_title("EVo saturation pressure (blue) and inclusion entrapment pressures (grey)", loc="left")
-    panel_letter(axA, "a", dx=-0.60, dy=1.01); panel_letter(axB, "b", dx=-0.08, dy=1.01)
+    axC.set_xlim(0, 520); axC.set_xlabel("Pressure (MPa)")
+    axC.set_title("Saturation pressure depends on the solubility law", loc="left")
+    axC.legend(handles=[Line2D([], [], color=grey, lw=5, label="published entrapment pressures"),
+                        Line2D([], [], ls="", marker="o", color=acc, ms=5, label="EVo, default CO₂ law"),
+                        Line2D([], [], ls="", marker="o", mfc="white", mec=acc, mew=1.1, ms=5,
+                               label="EVo, alternative CO₂ law")],
+               loc="lower right", fontsize=7, frameon=False, handlelength=1.6)
+    panel_letter(axA, "a", dx=-0.60, dy=1.01); panel_letter(axB, "b", dx=-0.06, dy=1.01)
     panel_letter(axC, "c", dx=-0.28, dy=1.03)
-    path = os.path.join(out, "gmd_fig3_validation.png")
+    path = os.path.join(out, "gmd_fig3_evaluation.png")
     fig.savefig(path, dpi=400)
-    plt.close(fig)
+    fig3.figure = fig                              # kept for the layout check; close it after use
     return path
 
 
@@ -296,8 +295,9 @@ def fig5(res, out):
              "Deflation source · degassed 2004 melt": "St. Helens, degassed"}
     vcol = {"La Fossa": "#E69F00", "Etna": "#D55E00", "Campi Flegrei": "#0072B2", "Kīlauea": "#009E73",
             "Mount St. Helens": "#CC79A7"}
-    pr = pd.read_csv(os.path.join(res, "mc_prcc.csv"))
-    ms = pd.read_csv(os.path.join(res, "mc_summary.csv"))
+    pr = pd.read_csv(os.path.join(res, "gmd", "mc_prcc.csv"))
+    ms = pd.read_csv(os.path.join(res, "gmd", "mc_summary.csv")).set_index(["volcano", "reservoir"])
+    ms = ms.loc[[(v, r) for v, r in zip(pr.volcano, pr.reservoir)]].reset_index()      # the nine of Table 17
     M = pr[inp].to_numpy(dtype=float)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.5), gridspec_kw=dict(width_ratios=[0.8, 1.2], wspace=0.05))
     y = np.arange(len(ms))[::-1]
@@ -306,12 +306,12 @@ def fig5(res, out):
         ax1.plot([r.rV_p05, r.rV_p95], [y[i], y[i]], color=c, lw=1.4, solid_capstyle="butt")
         ax1.plot([r.rV_p25, r.rV_p75], [y[i], y[i]], color=c, lw=4.0, solid_capstyle="butt")
         ax1.plot(r.rV_p50, y[i], "|", color="k", ms=9, mew=1.4)
-        ax1.plot(r.rV_base, y[i], "D", ms=4, mfc="white", mec="k", mew=0.8, zorder=5)
+        ax1.plot(r.rV_input, y[i], "D", ms=4, mfc="white", mec="k", mew=0.8, zorder=5)
     ax1.set_xscale("log"); ax1.set_yticks(y); ax1.set_yticklabels([casen[n] for n in ms.reservoir])
     ax1.xaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{v:g}")); ax1.xaxis.set_minor_formatter(mt.NullFormatter())
     ax1.set_xticks([1, 2, 5, 10, 20, 50]); ax1.set_xlim(0.9, 60); ax1.set_ylim(-0.6, len(ms) - 0.4)
     ax1.set_xlabel("r$_V$ (frozen gas)")
-    ax1.set_title("Gas widens the spread of r$_V$", loc="left")
+    ax1.set_title("Spread of r$_V$ from the inputs", loc="left")
     im = ax2.imshow(M, cmap="RdBu_r", norm=TwoSlopeNorm(vmin=-1, vcenter=0, vmax=1), aspect="auto",
                     extent=(-0.5, len(inp) - 0.5, -0.5, len(ms) - 0.5))
     for i in range(M.shape[0]):
@@ -323,7 +323,7 @@ def fig5(res, out):
     ax2.set_yticks([]); ax2.tick_params(axis="x", length=0)
     for s in ax2.spines.values():
         s.set_visible(False)
-    ax2.set_title("μ controls r$_V$ in every reservoir", loc="left")
+    ax2.set_title("μ is a strong control in every reservoir", loc="left")
     cb = fig.colorbar(im, ax=ax2, pad=0.02, fraction=0.05); cb.set_label("PRCC with ln r$_V$")
     cb.set_ticks([-1, -0.5, 0, 0.5, 1])
     fig.subplots_adjust(left=0.225, right=0.925, bottom=0.12, top=0.89)

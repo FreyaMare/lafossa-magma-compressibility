@@ -58,7 +58,7 @@ import pandas as pd  # noqa: E402
 
 KEEP = ["name", "shape", "depth_km", "radius_km", "aspect", "V0_m3", "chamber", "intrusion", "P_MPa", "T_C",
         "engine", "saturated", "P_sat_MPa", "phi", "XH2O_gas", "XCO2_gas", "fO2_dFMQ", "beta_liquid", "beta_gas",
-        "beta_m", "beta_m_evo_effective", "beta_c", "rV", "mu_Pa", "nu", "uz0_per_dVc_mm_per_m3"]
+        "beta_m", "beta_m_evo_effective", "beta_m_equilibrium", "beta_c", "rV", "mu_Pa", "nu", "uz0_per_dVc_mm_per_m3"]
 
 
 def base_results(nb, volcanoes=VOLCANOES):
@@ -86,7 +86,8 @@ def volcano_inputs(nb, short):
 def magma_path(nb, mkey, P_low=5.0):
     """Closed-system EVo decompression path of magma `mkey` (of the volcano whose inputs are loaded) from its
     saturation pressure down to P_low MPa: gas volume fraction, gas speciation, dissolved volatiles, densities and
-    the two magma compressibilities (frozen gas mass, step 3; and closed-system equilibrium, d ln(rho_bulk)/dP)."""
+    the two magma compressibilities: frozen gas mass (step 3) and d ln(rho_bulk)/dP of EVo's own bulk density. The
+    latter holds the compression of EVo's melt; the notebook's beta_m_equilibrium exchanges it for beta_liquid."""
     st = None
     for P in (P_low, 10.0, 20.0, 40.0):
         st = nb.ns["run_evo_state"](mkey, P)
@@ -185,11 +186,13 @@ def evaluate(ns, row, m):
     st = ns["run_evo_state"](None, P, None, record=m)
     phi = float(st["phi"])
     beta_m = ns["beta_magma"](phi, ns["beta_gas"](P * 1e6), m["beta_liquid"])
-    beq = st.get("beta_m_evo")
+    beq, raw = st.get("beta_m_eq"), st.get("beta_m_evo")     # equilibrium: with beta_liquid, and as EVo returns it
     beta_eq = float(beq) if beq is not None and np.isfinite(beq) else beta_m
+    beta_raw = float(raw) if raw is not None and np.isfinite(raw) else beta_m
     beta_c = float(ns["chamber_beta"](row))
     return dict(P_MPa=P, phi=phi, P_sat_MPa=float(st["P_sat_MPa"]), engine=str(st["engine"]),
-                beta_m=beta_m, beta_eq=beta_eq, beta_c=beta_c, rV=1 + beta_m / beta_c, rV_eq=1 + beta_eq / beta_c)
+                beta_m=beta_m, beta_eq=beta_eq, beta_c=beta_c, rV=1 + beta_m / beta_c, rV_eq=1 + beta_eq / beta_c,
+                rV_eq_evo_melt=1 + beta_raw / beta_c)
 
 
 def _one(args):
@@ -201,11 +204,14 @@ def _one(args):
         return dict(engine=f"error: {type(e).__name__}: {e}")
 
 
-def mc_case(nb, short, resname, n=200, seed=1, workers=2):
-    """Latin-hypercube Monte Carlo of r_V for one reservoir of one ready-made volcano."""
+def mc_case(nb, short, resname, n=200, seed=1, workers=2, resident=None):
+    """Latin-hypercube Monte Carlo of r_V for one reservoir of one ready-made volcano, with its resident magma or
+    with another magma of that volcano (`resident`)."""
     global _NS
     MAG, ROWS, _ = volcano_inputs(nb, short)
     row0 = next(r for r in ROWS if r["name"] == resname)
+    if resident:
+        row0 = dict(row0, resident=resident)
     m0 = MAG[row0["resident"]]
     names = ["H2O", "CO2", "S", "T", "fO2", "beta_liq", "mu", "depth"] + (["shape"] if row0["shape"] in ("spheroid", "penny") else [])
     P = _draw(names, n, seed)

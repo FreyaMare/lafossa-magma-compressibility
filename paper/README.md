@@ -55,17 +55,26 @@ The figures were drawn from these tables with matplotlib.
 
 ## Article for Geoscientific Model Development: both codes, the La Fossa thesis and four volcanoes
 
-Material of the article *From volatile budget to surface uplift with lafossa-magma-compressibility v1.1.0 and the
-Volcano Compressibility Agent v1.0.0: La Fossa thesis results and validation at four volcanoes* (F. Mohammadian).
-It uses the results above and adds the following.
+Material of the article *From volatile budget to surface uplift: lafossa-magma-compressibility v1.1.0 and the Volcano
+Compressibility Agent v1.0.0, applied to La Fossa (Vulcano, Italy) and evaluated at four volcanoes* (F. Mohammadian).
+Its results are in `results/gmd/`. The degassing paths, the numerical verification and the older tables above are
+shared with the earlier article; the two differ in the equilibrium limit of the magma compressibility. The files
+directly in `results/` use d ln ρ_bulk/dP of EVo's path as it is (`beta_m_evo_effective`, the thesis definition), those in
+`results/gmd/` the corrected limit of version 1.1.0 (`beta_m_equilibrium`, see `docs/METHODS.md`, section 3). Frozen-gas
+values are identical in both.
 
 | Path | What it is |
 |---|---|
 | `scripts/agent_lafossa.py` | Runs the chain of the Volcano Compressibility Agent on its thesis dataset (no research stage, no API key), checks r_V and the uplift against the values printed in the thesis, and writes the thesis tables (Section 3, Table 4). |
 | `scripts/code_agreement.py` | Compares the two codes: La Fossa (13 thesis configurations) and Campi Flegrei and Kīlauea (7 reservoirs) (Section 5.2). |
-| `scripts/validate_observations.py` | Tests against published observations: EVo saturation pressures against inclusion entrapment pressures, observed volume ratios against r_V with the shear modulus that reproduces each, and the Campi Flegrei closure (Section 4, Table 13). |
+| `scripts/evaluate_observations.py` | Observed volume ratios and the 2018 magma compressibility of Kīlauea against the chain, with the shear modulus that reproduces each ratio; EVo saturation pressures against published entrapment pressures; the half-space against the finite-element model, and the magma volume, at Campi Flegrei (Section 4, Tables 13 and 14). |
+| `scripts/msh_test.py` | Mount St. Helens with 0, 30 and 45 vol% crystals (Section 4.5). |
+| `scripts/model_tests.py` | Tests of the equilibrium limit, of ideal-gas against real-gas volumes, of EVo's alternative CO₂ solubility law and of the major elements (Sections 2.1, 4.4 and 5.3, Table 16). |
+| `scripts/evaluate_uncertainty.py` | Monte Carlo propagation for fifteen reservoirs (500 Latin-hypercube samples each) and the share of samples inside each observed range (Sections 4.6 and 5.3, Tables 13 and 17). |
 | `scripts/plot_figures.py` | Figures 2–5 from the result tables (Figure 1 is a diagram in the article). |
-| `results/gmd/` | Output of the three analysis scripts. |
+| `scripts/article_tables.py` | Prints Tables 13, 16 and 17 from the result files (`results/gmd/tables_13_16_17.md`). |
+| `results/gmd/base_results.csv` | The chain for all 30 reservoirs, with both equilibrium columns. |
+| `results/gmd/` | Output of the scripts: `evaluation_*`, `mc_*`, `msh_*`, `test_*`, `code_agreement_*`, `lafossa_thesis_*`. |
 | `figures/gmd_fig2_degassing_paths.png` … `figures/gmd_fig5_uncertainty_sensitivity.png` | Figures 2–5 of the article. |
 
 Reproducing, from the root of this repository, with the agent and EVo at the thesis commit next to it:
@@ -73,13 +82,20 @@ Reproducing, from the root of this repository, with the agent and EVo at the the
 ```bash
 git clone https://github.com/FreyaMare/volcano-compressibility-agent ../volcano-compressibility-agent
 git clone https://github.com/pipliggins/EVo ../EVo && git -C ../EVo checkout 2487939
-pip install numpy scipy pandas matplotlib pydantic pyyaml "ruamel.yaml" mpmath dmodelspy==0.2
-python paper/scripts/validate_observations.py paper/results/gmd   # about 2 s
+pip install numpy scipy pandas matplotlib pydantic pyyaml "ruamel.yaml" mpmath dmodelspy==0.2 CoolProp
 python paper/scripts/agent_lafossa.py paper/results/gmd           # about 4 s
 python paper/scripts/code_agreement.py paper/results/gmd          # about 20 s
+python paper/scripts/msh_test.py paper/results/gmd                # about 1 s
+python paper/scripts/evaluate_observations.py paper/results/gmd   # about 10 s
+python paper/scripts/model_tests.py paper/results/gmd             # about 4 min
+python paper/scripts/evaluate_uncertainty.py run paper/results/gmd 500       # @@MCTIME@@
+python paper/scripts/evaluate_uncertainty.py summary paper/results/gmd
+python paper/scripts/article_tables.py paper/results/gmd          # about 1 s
 python paper/scripts/plot_figures.py                              # about 4 s
 ```
 
-Other locations of the agent and EVo can be given with the environment variables `VOLCANO_AGENT_DIR` and
-`VOLCANO_AGENT_EVO_DIR`. Run from fresh processes, these scripts return the files in `results/gmd/` and the four
-figures exactly.
+`evaluate_uncertainty.py run` takes case numbers as further arguments, so that the three slow ones (6, 13 and 14, the
+CO₂-rich supply magma of Kīlauea) can run in separate processes. CoolProp is only used to check the compressibility
+factors of H₂O and CO₂. Other locations of the agent and EVo can be given with the environment variables
+`VOLCANO_AGENT_DIR` and `VOLCANO_AGENT_EVO_DIR`. `base_results.csv` is written by
+`fivevolc.base_results(fivevolc.notebook())[0].to_csv(...)`.

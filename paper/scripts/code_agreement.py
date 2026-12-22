@@ -1,6 +1,6 @@
 """Agreement of the two implementations of the chain (GMD article, Section 5.2).
 
-1. La Fossa, the 13 configurations of the thesis: the notebook results (paper/results/base_results_all_reservoirs.csv,
+1. La Fossa, the 13 configurations of the thesis: the notebook results (paper/results/gmd/base_results.csv,
    written by fivevolc.base_results) against the agent's chain run on its thesis dataset.
 2. Campi Flegrei and Kilauea, whose redox states are referenced to FMQ as the agent requires: the agent's EVo
    engine and compressibility functions applied to the notebook's own inputs, against the notebook results.
@@ -79,7 +79,7 @@ def cf_kilauea(base):
 def main(out=None):
     out = pathlib.Path(out or ROOT / "paper" / "results" / "gmd")
     out.mkdir(parents=True, exist_ok=True)
-    base = pd.read_csv(ROOT / "paper" / "results" / "base_results_all_reservoirs.csv")
+    base = pd.read_csv(ROOT / "paper" / "results" / "gmd" / "base_results.csv")
     lf = lafossa(base)
     lf.to_csv(out / "code_agreement_lafossa.csv", index=False)
     ck = cf_kilauea(base)

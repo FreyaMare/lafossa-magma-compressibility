@@ -8,7 +8,7 @@ shallow source 2020-2022,3.9,12300000.0,0.19305777120614523
 shallow source 2022-2023,3.9,10400000.0,0.1632358390686106
 deep tabular source 2007-2023,8.0,-4810000.0,-0.024182715763028755
 "total, homogeneous half-space",,,0.7752002418568229
-observed at RITE (Astort et al. 2024),,,1.17
+finite-element model at RITE (Astort et al. 2024),,,1.17
 "dV for 117 cm, Mogi at 3.9 km",3.9,74542453.84731717,
 "dV for 117 cm, crack a = 2 km at 3.9 km",3.9,46958604.35172933,
 "dV of the shallow source, Astort et al. (2024)",,61500000.0,
